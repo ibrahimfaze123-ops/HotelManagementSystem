@@ -57,5 +57,17 @@ namespace HotelManagementSystem.FrameworkTests
 
             Assert.IsFalse(booking.IsValidBooking());
         }
+        [TestMethod]
+        public void NegativeGuests_ReturnsFalse()
+        {
+            Booking booking = new Booking
+            {
+                CheckInDate = new DateTime(2026, 12, 15),
+                CheckOutDate = new DateTime(2026, 12, 17),
+                NumberOfGuests = -1
+            };
+
+            Assert.IsFalse(booking.IsValidBooking());
+        }
     }
 }

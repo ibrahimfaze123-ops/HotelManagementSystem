@@ -1,0 +1,52 @@
+
+name: SunHotel CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        shell: pwsh
+        run: |
+          $configs = Get-ChildItem -Path . -Filter packages.config -Recurse
+          foreach ($config in $configs) {
+            nuget restore $config.FullName -PackagesDirectory (Join-Path $PWD "packages")
+          }
+
+      - name: Build test project
+        shell: pwsh
+        run: |
+          $project = Get-ChildItem -Path . -Filter HotelManagementSystem.FrameworkTests.csproj -Recurse |
+            Select-Object -First 1
+          if (-not $project) { throw "Test project not found" }
+          msbuild $project.FullName /p:Configuration=Release /m
+
+      - name: Run unit tests
+        shell: pwsh
+        run: |
+          $testDll = Get-ChildItem -Path . -Filter HotelManagementSystem.FrameworkTests.dll -Recurse |
+            Where-Object { $_.FullName -match '\\bin\\Release\\' } |
+            Select-Object -First 1
+          if (-not $testDll) { throw "Test assembly not found" }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = & $vswhere -latest -property installationPath
+          $vstest = Join-Path $vsPath "Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe"
+          if (-not (Test-Path $vstest)) { throw "VSTest not found" }
+          & $vstest $testDll.FullName
+
+   
+

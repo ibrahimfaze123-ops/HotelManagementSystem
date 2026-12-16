@@ -22,10 +22,10 @@ jobs:
       - name: Restore NuGet packages
         shell: pwsh
         run: |
-          $project = Get-ChildItem -Path . -Filter HotelManagementSystem.FrameworkTests.csproj -Recurse |
-            Select-Object -First 1
-          if (-not $project) { throw "Test project not found" }
-          msbuild $project.FullName /t:Restore
+          $configs = Get-ChildItem -Path . -Filter packages.config -Recurse
+          foreach ($config in $configs) {
+            nuget restore $config.FullName -PackagesDirectory (Join-Path $config.DirectoryName "packages")
+          }
 
       - name: Build test project
         shell: pwsh

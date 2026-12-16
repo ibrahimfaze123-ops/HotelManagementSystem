@@ -24,7 +24,7 @@ jobs:
         run: |
           $configs = Get-ChildItem -Path . -Filter packages.config -Recurse
           foreach ($config in $configs) {
-            nuget restore $config.FullName -PackagesDirectory (Join-Path $config.DirectoryName "packages")
+            nuget restore $config.FullName -PackagesDirectory (Join-Path $PWD "packages")
           }
 
       - name: Build test project

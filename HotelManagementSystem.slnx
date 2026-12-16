@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HotelManagementSystem.FrameworkTests/HotelManagementSystem.FrameworkTests.csproj" Id="0561402e-ba54-40cc-9d2a-1720697a1664" />
+  <Project Path="HotelManagementSystem/HotelManagementSystem.csproj" Id="137a4e4b-e4f5-4d05-b948-927fb40b2f50" />
+</Solution>

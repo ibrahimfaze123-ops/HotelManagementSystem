@@ -176,6 +176,19 @@ namespace HotelManagementSystem.FrameworkTests
             Assert.IsFalse(guest.IsValidGuest());
         }
         [TestMethod]
+        public void InvalidGuestEmail_ReturnsFalse()
+        {
+            Guest guest = new Guest
+            {
+                FullName = "John Smith",
+                Phone = "0501234567",
+                Email = "john123",
+                Address = "Dubai, UAE"
+            };
+
+            Assert.IsFalse(guest.IsValidGuest());
+        }
+        [TestMethod]
         public void EmptyPaymentMethod_ReturnsFalse()
         {
             Payment payment = new Payment

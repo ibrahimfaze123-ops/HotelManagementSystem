@@ -21,9 +21,11 @@ namespace HotelManagementSystem.Models
             return !string.IsNullOrWhiteSpace(FullName)
                 && !string.IsNullOrWhiteSpace(Phone)
                 && !string.IsNullOrWhiteSpace(Email)
+                && Email.Contains("@")
+                && Email.Contains(".")
                 && !string.IsNullOrWhiteSpace(Address);
         }
-       
-        }
+
+    }
     }
 

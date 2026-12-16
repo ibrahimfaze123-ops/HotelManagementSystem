@@ -35,5 +35,10 @@ namespace HotelManagementSystem.Models
             return CheckOutDate > CheckInDate
                    && NumberOfGuests > 0;
         }
+        public bool HasDateOverlap(DateTime existingCheckIn, DateTime existingCheckOut)
+        {
+            return CheckInDate < existingCheckOut
+                && CheckOutDate > existingCheckIn;
+        }
     }
 }

@@ -165,6 +165,39 @@ namespace HotelManagementSystem
                 }
             }
         }
+        public static bool VerifyPassword(string password, string storedHash)
+        {
+            if (string.IsNullOrWhiteSpace(password) ||
+                string.IsNullOrWhiteSpace(storedHash))
+                return false;
+
+            string[] parts = storedHash.Split('$');
+
+            if (parts.Length != 4 || parts[0] != "PBKDF2")
+                return false;
+
+            int iterations = int.Parse(parts[1]);
+            byte[] salt = Convert.FromBase64String(parts[2]);
+            byte[] savedHash = Convert.FromBase64String(parts[3]);
+
+            using (var pbkdf2 = new Rfc2898DeriveBytes(
+                password, salt, iterations, HashAlgorithmName.SHA256))
+            {
+                byte[] enteredHash = pbkdf2.GetBytes(savedHash.Length);
+                bool passwordMatches = true;
+
+                for (int i = 0; i < savedHash.Length; i++)
+                {
+                    if (savedHash[i] != enteredHash[i])
+                    {
+                        passwordMatches = false;
+                        break;
+                    }
+                }
+
+                return passwordMatches;
+            }
+        }
     }
     }
 

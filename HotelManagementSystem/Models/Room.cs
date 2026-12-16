@@ -9,8 +9,9 @@ namespace HotelManagementSystem.Models
         public decimal PricePerNight { get; set; }
         public string Status { get; set; }
 
-        public void CheckAvailability()
+        public bool CheckAvailability()
         {
+            return Status == "Available";
         }
 
         public void UpdateStatus()

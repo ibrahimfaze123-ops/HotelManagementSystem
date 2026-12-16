@@ -16,5 +16,14 @@ namespace HotelManagementSystem.Models
         public void UpdateDetails()
         {
         }
+        public bool IsValidGuest()
+        {
+            return !string.IsNullOrWhiteSpace(FullName)
+                && !string.IsNullOrWhiteSpace(Phone)
+                && !string.IsNullOrWhiteSpace(Email)
+                && !string.IsNullOrWhiteSpace(Address);
+        }
+       
+        }
     }
-}
+

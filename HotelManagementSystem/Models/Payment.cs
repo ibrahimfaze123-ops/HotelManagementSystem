@@ -18,5 +18,11 @@ namespace HotelManagementSystem.Models
         public void UpdatePayment()
         {
         }
+        public bool IsValidPayment()
+        {
+            return Amount > 0
+                && !string.IsNullOrWhiteSpace(PaymentMethod)
+                && !string.IsNullOrWhiteSpace(PaymentStatus);
+        }
     }
 }
